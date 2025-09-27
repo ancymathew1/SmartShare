@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart & Share Bite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      min-height: 100vh;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top:0;left:0;right:0;bottom:0;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      margin-top: -40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    h2 {
+      color: #047857;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    p { color: #444; }
+
+    /* Inputs */
+    label { font-weight: 600; margin-top: 12px; display:block; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #22c55e;
+      outline: none;
+      box-shadow: 0 0 6px rgba(34,197,94,0.4);
+    }
+
+    /* Buttons */
+    button {
+      background: linear-gradient(45deg, #16a34a, #f97316);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Flex layout */
+    .flex-row {
+      display: flex;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .column {
+      flex: 1;
+      min-width: 320px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9fafb;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+    .column:hover { transform: translateY(-3px); }
+
+    /* Result & Recommendation */
+    .result, .recommendation, .shared-food-list {
+      background: #ecfdf5;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 12px;
+      border-left: 6px solid #22c55e;
+    }
+
+    /* Food cards */
+    .food-card {
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #86efac, #fcd34d);
+      color: #1f2937;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: transform 0.2s ease;
+    }
+    .food-card:hover { transform: scale(1.03); }
+
+    footer {
+      background: #047857;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>🍴 Smart & Share Bite</h1>
+      <p>Eat smart. Share what's extra. Reduce waste. Feed someone. 💚</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="flex-row">
+      <!-- LEFT SIDE -->
+      <div class="column">
+        <h2>🍽️ Smart Calorie Planner</h2>
+        <label>Height (cm): <input type="number" id="height"></label>
+        <label>Weight (kg): <input type="number" id="weight"></label>
+        <button onclick="calculateBMI()">📊 Calculate BMI</button>
+        <div class="result" id="bmi-result"></div>
+
+        <label>Select Food Item:
+          <select id="food-select" onchange="showFoodDetails()">
+            <option value="">-- Choose a food --</option>
+          </select>
+        </label>
+        <div id="food-details"></div>
+        <div class="recommendation" id="food-recommendation"></div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="column">
+        <h2>♻️ Share Leftover Food</h2>
+        <label>Food Name: <input type="text" id="share-food-name"></label>
+        <label>Description / Quantity: <textarea id="share-description" rows="2"></textarea></label>
+        <label>Location: <input type="text" id="share-location"></label>
+        <label>Contact Info: <input type="text" id="share-contact"></label>
+        <button onclick="submitSharedFood()">✅ Submit Food</button>
+
+        <div class="shared-food-list" id="shared-food-list">
+          <h3>📋 Available Shared Food</h3>
+          <div id="food-list-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    🌍 Together we can reduce food waste and build a healthier planet!
+  </footer>
+
+  <script>
+  const foodData = [
+    { name: "Fried Rice", calories: 180 },
+    { name: "Noodles", calories: 138 },
+    { name: "Wheat Roti", calories: 120 },
+    { name: "Chicken Curry", calories: 210 },
+    { name: "Paneer Butter Masala", calories: 280 },
+    { name: "Dosa", calories: 165 },
+    { name: "Idli", calories: 39 },
+    { name: "Rice", calories: 130 },
+    { name: "Banana", calories: 89 },
+    { name: "Milk (1 cup)", calories: 103 },
+    { name: "Greek Salad", calories: 88 },
+    { name: "Hummus", calories: 166 },
+    { name: "Falafel", calories: 333 },
+    { name: "Tabbouleh", calories: 119 },
+    { name: "Grilled Eggplant", calories: 115 },
+    { name: "Chicken Souvlaki", calories: 160 }
+  ];
+
+  let userBMI = null;
+  let dailyCalories = null;
+  const foodSelect = document.getElementById("food-select");
+  foodData.forEach((item, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = item.name;
+    foodSelect.appendChild(option);
+  });
+
+  function calculateBMI() {
+    const height = parseFloat(document.getElementById("height").value) / 100;
+    const weight = parseFloat(document.getElementById("weight").value);
+    const bmiResult = document.getElementById("bmi-result");
+
+    if (!height || !weight) {
+      bmiResult.innerHTML = "⚠️ Please enter valid height and weight.";
+      return;
+    }
+
+    const bmi = weight / (height * height);
+    userBMI = bmi;
+
+    let status = "";
+    if (bmi < 18.5) { status = "Underweight"; dailyCalories = 2500; }
+    else if (bmi < 25) { status = "Normal weight"; dailyCalories = 2200; }
+    else if (bmi < 30) { status = "Overweight"; dailyCalories = 1800; }
+    else { status = "Obese"; dailyCalories = 1500; }
+
+    bmiResult.innerHTML = `Your BMI is <strong>${bmi.toFixed(1)}</strong> (${status})<br>
+                           Estimated daily calorie need: <strong>${dailyCalories} kcal</strong>`;
+
+    if (foodSelect.value !== "") showRecommendation();
+  }
+
+  function showFoodDetails() {
+    const selectedIndex = foodSelect.value;
+    const foodDetails = document.getElementById("food-details");
+    if (selectedIndex === "") { foodDetails.innerHTML = ""; return; }
+    const food = foodData[selectedIndex];
+    foodDetails.innerHTML = `<p><strong>${food.name}</strong> - ${food.calories} kcal per 100g</p>`;
+    if (userBMI !== null) showRecommendation();
+  }
+
+  function showRecommendation() {
+    const selectedIndex = foodSelect.value;
+    const recommendation = document.getElementById("food-recommendation");
+    if (selectedIndex === "" || dailyCalories === null) {
+      recommendation.textContent = "ℹ️ Please calculate BMI and select a food.";
+      return;
+    }
+    const food = foodData[selectedIndex];
+    const qty = (dailyCalories / food.calories).toFixed(1);
+    let intakeGuide = "";
+    if (userBMI < 18.5) { intakeGuide = food.name + ": Larger portions (120–150g)"; }
+    else if (userBMI < 25) { intakeGuide = food.name + ": Moderate portion (80–100g)"; }
+    else if (userBMI < 30) { intakeGuide = food.name + ": Smaller portion (50–70g)"; }
+    else { intakeGuide = food.name + ": Very small portion (≤50g)"; }
+    recommendation.innerHTML = `
+      <p>🍛 To meet <strong>${dailyCalories} kcal</strong>, 
+      you could consume ~<strong>${qty} x 100g</strong> of <strong>${food.name}</strong>.</p>
+      <p><strong>✅ Recommended Intake:</strong> ${intakeGuide}</p>`;
+  }
+
+  function submitSharedFood() {
+    const name = document.getElementById("share-food-name").value.trim();
+    const desc = document.getElementById("share-description").value.trim();
+    const location = document.getElementById("share-location").value.trim();
+    const contact = document.getElementById("share-contact").value.trim();
+    if (!name || !desc || !location || !contact) {
+      alert("⚠️ Please fill in all fields to share food."); return;
+    }
+    const foodCard = document.createElement("div");
+    foodCard.classList.add("food-card");
+    foodCard.innerHTML = `<p><strong>${name}</strong></p>
+      <p>${desc}</p><p>📍 ${location}</p><p>☎️ ${contact}</p>`;
+    document.getElementById("food-list-container").appendChild(foodCard);
+    document.getElementById("share-food-name").value = "";
+    document.getElementById("share-description").value = "";
+    document.getElementById("share-location").value = "";
+    document.getElementById("share-contact").value = "";
+  }
+
+  window.onload = function() {
+    const sampleFoods = [
+      { name: "Vegetable Curry", desc: "2 portions left", location: "Downtown, Block A", contact: "0501234567" },
+      { name: "Grilled Chicken", desc: "3 pieces, fresh", location: "Near Central Park", contact: "0507654321" },
+      { name: "Rice & Salad", desc: "1 big bowl rice + 2 bowls salad", location: "Community Hall", contact: "0509876543" }
+    ];
+    sampleFoods.forEach(item => {
+      const foodCard = document.createElement("div");
+      foodCard.classList.add("food-card");
+      foodCard.innerHTML = `<p><strong>${item.name}</strong></p>
+        <p>${item.desc}</p><p>📍 ${item.location}</p><p>☎️ ${item.contact}</p>`;
+      document.getElementById("food-list-container").appendChild(foodCard);
+    });
+  };
+  </script>
+</body>
+</html>
